@@ -1,0 +1,33 @@
+.publish-check-summary {
+	font-weight: 600;
+}
+
+.publish-check-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.publish-check-item {
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	overflow-wrap: anywhere;
+}
+
+.publish-check-item strong {
+	color: #7a4b00;
+}
+
+.publish-check-item.is-error strong {
+	color: #b32d2e;
+}
+
+.publish-check-item p {
+	margin: 4px 0 8px;
+}
+
+.publish-check-item .components-button + .components-button {
+	margin-inline-start: 12px;
+}

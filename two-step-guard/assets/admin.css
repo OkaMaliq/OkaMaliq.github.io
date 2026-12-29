@@ -1,0 +1,33 @@
+.tsg .card {
+	max-width: 640px;
+}
+
+#tsg-qr {
+	width: 220px;
+	margin: 12px 0;
+	background: #fff;
+}
+
+#tsg-qr svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+#tsg-secret {
+	overflow-wrap: anywhere;
+}
+
+#tsg-codes {
+	columns: 2;
+	padding: 12px;
+	background: #f0f0f1;
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+	#tsg-codes {
+		columns: 1;
+	}
+}
