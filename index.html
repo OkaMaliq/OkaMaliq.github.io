@@ -148,12 +148,14 @@
         .pcard[data-tags*="corporate"] { border-left: 2px solid #ffb800; }
         .pcard[data-tags*="nonprofit"] { border-left: 2px solid #ff6b6b; }
         .pcard[data-tags*="staging"] { border-left: 2px solid #6b7280; }
+        .pcard[data-tags*="plugin"] { border-left: 2px solid #a78bfa; }
 
         /* Category tag colors */
         .pcard[data-tags*="woo"] span { border-color: rgba(0,242,255,.3) !important; color: rgba(0,242,255,.7) !important; }
         .pcard[data-tags*="corporate"] span { border-color: rgba(255,184,0,.3) !important; color: rgba(255,184,0,.7) !important; }
         .pcard[data-tags*="nonprofit"] span { border-color: rgba(255,107,107,.3) !important; color: rgba(255,107,107,.7) !important; }
         .pcard[data-tags*="staging"] span { border-color: rgba(107,114,128,.3) !important; color: rgba(107,114,128,.7) !important; }
+        .pcard[data-tags*="plugin"] span { border-color: rgba(167,139,250,.4) !important; color: rgba(167,139,250,.9) !important; }
         /* Noise texture overlay */
         body::before {
             content: "";
@@ -326,11 +328,12 @@ document.querySelector('.skip-link').addEventListener('blur', function() {
     <div style="max-width:1500px;margin:0 auto">
         <div class="reveal on" style="text-align:center;margin-bottom:36px">
             <h3 style="font-size:clamp(2rem,5vw,4rem);font-weight:900;color:#fff;letter-spacing:-.03em;text-transform:uppercase">Work Archive</h3>
-            <p class="mono" style="font-size:10px;color:var(--accent);margin-top:10px;letter-spacing:.4em;text-transform:uppercase">41 Verified Nodes</p>
+            <p class="mono" style="font-size:10px;color:var(--accent);margin-top:10px;letter-spacing:.4em;text-transform:uppercase">45 Verified Nodes</p>
         </div>
         <!-- FILTER -->
         <div class="reveal on" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:40px" id="fbar">
             <button class="fbtn active" data-f="all">All</button>
+            <button class="fbtn" data-f="plugin">Plugins</button>
             <button class="fbtn" data-f="woo">WooCommerce</button>
             <button class="fbtn" data-f="staging">Staging</button>
             <button class="fbtn" data-f="nonprofit">Non-Profit</button>
@@ -929,8 +932,13 @@ document.getElementById('sbtn').addEventListener('click',async()=>{
     finally{btn.textContent='Send Transmission';btn.disabled=false;}
 });
 
-// PROJECTS DATA (41 working sites)
+// PROJECTS DATA (4 plugins, 41 working sites)
+const PLUGINS="github.com/OkaMaliq/OkaMaliq.github.io/tree/claude/peaceful-brown-rdrfui/";
 const projects=[
+    {n:"Two-Step Guard",        u:PLUGINS+"two-step-guard", d:"WordPress plugin: log in with a code from your phone.",             tags:["plugin"]},
+    {n:"404 Rescue",            u:PLUGINS+"rescue-404",     d:"WordPress plugin: finds broken links and sends visitors to the right page.", tags:["plugin"]},
+    {n:"Publish Check",         u:PLUGINS+"publish-check",  d:"WordPress plugin: catches accessibility and link problems before you publish.", tags:["plugin"]},
+    {n:"Reader Boost",          u:PLUGINS+"reader-boost",   d:"WordPress plugin: table of contents, reading time and progress bar.", tags:["plugin"]},
     {n:"Above All Eco Clean",   u:"aboveallecoclean.hostpapadesign.com",           tags:["staging"]},
     {n:"Ahtran Scripts",        u:"ahtranscripts.com",                             tags:["corporate"]},
     {n:"AllProbe Environmental",u:"allprobeenvironmental.com",                     tags:["corporate"]},
@@ -982,7 +990,9 @@ grid.innerHTML=projects.map((p,i)=>`
         <div class="pcard-body">
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(0,242,255,.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:9px;flex-shrink:0"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <h4 style="color:#fff;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.n}</h4>
-            <p style="font-size:9px;color:#6b7280;font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:10px">${p.u}</p>
+            ${p.d
+                ? `<p style="font-size:11px;line-height:1.5;color:#9ca3af;margin-bottom:10px">${p.d}</p>`
+                : `<p style="font-size:9px;color:#6b7280;font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:10px">${p.u}</p>`}
             <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:auto">
                 ${p.tags.map(t=>`<span style="font-size:7px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid rgba(0,242,255,.2);color:rgba(0,242,255,.55)">${t}</span>`).join('')}
             </div>
