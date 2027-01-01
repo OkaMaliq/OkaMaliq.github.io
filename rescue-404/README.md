@@ -33,9 +33,11 @@ A page cache that serves 404 pages itself will hide those visits from the plugin
 ## Tests
 
 ```
-phpunit tests
+composer install
+composer test
+composer lint
 ```
 
 ## License
 
-GPL-2.0-or-later
+[GPL-2.0-or-later](LICENSE)

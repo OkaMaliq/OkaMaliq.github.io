@@ -31,9 +31,11 @@ Links to other websites are not checked. Automatic checks find common problems, 
 ## Tests
 
 ```
-node --test tests/rules.test.js
+npm test
+composer install
+composer lint
 ```
 
 ## License
 
-GPL-2.0-or-later
+[GPL-2.0-or-later](LICENSE)

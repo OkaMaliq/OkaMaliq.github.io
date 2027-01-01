@@ -34,11 +34,13 @@ Needs MySQL or MariaDB. If you lose both your phone and your recovery codes, and
 ## Tests
 
 ```
-phpunit tests
+composer install
+composer test
+composer lint
 ```
 
 ## License
 
-GPL-2.0-or-later
+[GPL-2.0-or-later](LICENSE)
 
 QR codes: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT).

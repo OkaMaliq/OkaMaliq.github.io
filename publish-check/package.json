@@ -1,0 +1,8 @@
+{
+  "name": "publish-check",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test": "node --test tests/rules.test.js"
+  }
+}

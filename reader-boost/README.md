@@ -23,4 +23,4 @@ Requires WordPress 6.0+ and PHP 7.4+. Tested on WordPress 6.8 with the default t
 
 ## License
 
-GPL-2.0-or-later
+[GPL-2.0-or-later](LICENSE)

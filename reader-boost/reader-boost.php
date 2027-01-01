@@ -155,15 +155,15 @@ final class Reader_Boost {
 
 		$result = preg_replace_callback(
 			'/<h([23])((?:\s(?:[^>"\']|"[^"]*"|\'[^\']*\')*)?)>(.*?)<\/h\1\s*>/is',
-			static function ( $match ) use ( &$headings, &$used ) {
-				$text = trim( html_entity_decode( wp_strip_all_tags( $match[3] ), ENT_QUOTES, 'UTF-8' ) );
+			static function ( $found ) use ( &$headings, &$used ) {
+				$text = trim( html_entity_decode( wp_strip_all_tags( $found[3] ), ENT_QUOTES, 'UTF-8' ) );
 				if ( '' === $text ) {
-					return $match[0];
+					return $found[0];
 				}
 
-				if ( preg_match( '/\sid\s*=\s*(["\'])(.+?)\1/i', $match[2], $existing ) ) {
+				if ( preg_match( '/\sid\s*=\s*(["\'])(.+?)\1/i', $found[2], $existing ) ) {
 					$id   = html_entity_decode( $existing[2], ENT_QUOTES, 'UTF-8' );
-					$html = $match[0];
+					$html = $found[0];
 				} else {
 					$base = sanitize_title( $text );
 					$base = '' === $base ? 'section' : $base;
@@ -172,11 +172,11 @@ final class Reader_Boost {
 						$id = $base . '-' . $n;
 					}
 					$used[ $id ] = true;
-					$html        = '<h' . $match[1] . ' id="' . esc_attr( $id ) . '"' . $match[2] . '>' . $match[3] . '</h' . $match[1] . '>';
+					$html        = '<h' . $found[1] . ' id="' . esc_attr( $id ) . '"' . $found[2] . '>' . $found[3] . '</h' . $found[1] . '>';
 				}
 
 				$headings[] = array(
-					'level' => (int) $match[1],
+					'level' => (int) $found[1],
 					'id'    => $id,
 					'text'  => $text,
 				);
